@@ -1,8 +1,7 @@
-version: "3.8"
-
 services:
   backend:
     build: ./backend
+    image: localhost/site-do-caco-backend:latest
     container_name: spring-backend
     restart: unless-stopped
     environment:
@@ -12,6 +11,7 @@ services:
 
   frontend:
     build: ./frontend
+    image: localhost/site-do-caco-frontend:latest
     container_name: react-frontend
     restart: unless-stopped
     networks:

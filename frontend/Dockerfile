@@ -2,12 +2,10 @@ FROM docker.io/library/node:20-alpine AS build
 WORKDIR /app
 
 COPY package*.json ./
-
-RUN npm ci --include=dev
+RUN npm install --include=dev
 
 COPY . .
-
-RUN NODE_ENV=production npm run build
+RUN npx vite build
 
 FROM docker.io/library/nginx:alpine
 RUN rm -f /etc/nginx/conf.d/default.conf
